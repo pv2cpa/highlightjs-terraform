@@ -4,10 +4,15 @@
   "description": "highlight.js syntax definition for Ethereum's terraform language",
   "main": "terraform.js",
   "scripts": {
-    "test": "jasmine"
+    "build": "node scripts/build-browser.js",
+    "check:dist": "node scripts/build-browser.js --check",
+    "prepack": "npm run build",
+    "test": "npm run check:dist && jasmine"
   },
   "files": [
-    "terraform.js"
+    "terraform.js",
+    "dist/terraform.js",
+    "scripts/build-browser.js"
   ],
   "repository": {
     "type": "git",

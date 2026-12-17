@@ -8,40 +8,37 @@ This project is currently in need of a maintainer.  If you're interested please 
 
 ## Usage
 
-* Three files are required.
+### Browser
 
-    -  A style `.css` file.
+Load a Highlight.js theme, the core browser script, and this grammar's
+`dist/terraform.js`. The grammar registers itself under `terraform`, `tf`,
+and `hcl`; no extra registration call is needed.
 
-    - The `highlight.pack.js` file.
+```html
+<link rel="stylesheet" href="/path/to/styles/default.min.css">
+<pre><code class="language-terraform">resource "example" "demo" {}</code></pre>
+<script src="/path/to/highlight.min.js"></script>
+<script src="/path/to/dist/terraform.js"></script>
+<script>hljs.highlightAll();</script>
+```
 
-    - The `terraform.js` file located in this repository.
+Use the `dist/terraform.js` file from this repository or from an npm package
+built from this revision. Older npm releases do not contain that file.
 
-### Steps
+### CommonJS
 
-1. Clone this repository to your localhost using the following command: `git clone git@github.com:highlightjs/highlightjs-terraform.git`.
+```js
+const hljs = require("highlight.js/lib/core");
+const registerTerraform = require("highlightjs-terraform");
 
-2. Head to the [Highlightjs download page](https://highlightjs.org/download/).
+registerTerraform(hljs);
+console.log(hljs.highlight('resource "example" "demo" {}', {
+  language: "terraform"
+}).value);
+```
 
-3. Under the heading **Custom package**, **Click** download.
+## Development
 
-4. Extract the downloaded `.zip` file.
-
-5. In the extracted `.zip` file, choose a `.css` style in `./styles` and copy it to your project.
-
-6. In the extracted `.zip` file, copy the `highlight.pack.js` file to your project.
-
-7. From this repo, copy the `terraform.js` file to your project.
-
-8. Add the following lines to your website's `<head>` tag:
-
-    ```html
-    <link rel="stylesheet" href="/path/to/style.css">
-    <script type="text/javascript" src="/path/to/highlight.pack.js"></script>
-    <script type="text/javascript" src="/path/to/terraform.js"></script>
-    <script type="text/javascript">
-        hljs.registerLanguage('terraform', window.hljsDefineTerraform);
-        hljs.highlightAll();
-    </script>
-    ```
-
-That's it! Write some terraform code within `<pre><code class="tf">Some terraform code here!</code></pre>` and behold, your coloured terraform code.
+Run `npm run build` after editing `terraform.js` and commit the regenerated
+browser script. `npm test` checks that it is up to date; `npm pack` rebuilds
+it from the current grammar before packaging.
